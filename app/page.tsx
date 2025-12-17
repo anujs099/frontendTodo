@@ -1,65 +1,151 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+import { Card, Input, Button, Checkbox, Space, Select } from "antd";
+import {
+  PlusOutlined,
+  DeleteOutlined,
+  CheckCircleOutlined,
+} from "@ant-design/icons";
+import styles from "../app/components/TodoList/TodoList.module.scss";
+import { useAuth } from "./context/AuthContext";
+import { useTodos } from "./hooks/useTodos";
+import { useInactivity } from "./hooks/useInactivity";
+import { InactivityWarning } from "./components/InactivityWarning/InactivityWarning";
+import { withAuth } from "./hoc/withAuth";
+
+function Home() {
+  const { user, logout } = useAuth();
+  const { todos, isLoading, createTodo, updateTodo, deleteTodo } = useTodos();
+  const [newTodo, setNewTodo] = useState("");
+  const [inactivityTimeout, setInactivityTimeout] = useState(10);
+
+  const { showWarning, countdown, stayActive } = useInactivity({
+    timeout: inactivityTimeout * 60 * 1000,
+    warningTime: 60 * 1000,
+    onTimeout: logout,
+    isActive: true,
+  });
+
+  const handleAddTodo = () => {
+    if (newTodo.trim()) {
+      createTodo({ todo: newTodo });
+      setNewTodo("");
+    }
+  };
+
+  const handleToggleTodo = (todo: any) => {
+    updateTodo({
+      id: todo._id,
+      data: { completed: !todo.completed },
+    });
+  };
+
+  const handleDeleteTodo = (id: string) => {
+    deleteTodo(id);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <InactivityWarning
+        visible={showWarning}
+        countdown={countdown}
+        onStayLoggedIn={stayActive}
+        onLogout={logout}
+      />
+
+      <div className={styles.todoContainer}>
+        <div className={styles.header}>
+          <div className={styles.headerTop}>
+            <h1>Welcome, {user?.firstName || user?.username}!</h1>
+            <Button danger type="primary" onClick={logout}>
+              Logout
+            </Button>
+          </div>
+          <p className={styles.subtitle}>Manage your daily tasks efficiently</p>
+          <div className={styles.timeoutInfo}>
+            <span>Auto-logout in:</span>
+            <strong>{inactivityTimeout} minutes</strong>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        <Card title="Add New Task" className={styles.todoCard}>
+          <div className={styles.addTodoForm}>
+            <Input
+              size="large"
+              placeholder="What needs to be done?"
+              value={newTodo}
+              onChange={(e) => setNewTodo(e.target.value)}
+              onPressEnter={handleAddTodo}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <Button
+              type="primary"
+              size="large"
+              icon={<PlusOutlined />}
+              onClick={handleAddTodo}
+            >
+              Add Task
+            </Button>
+          </div>
+        </Card>
+
+        <Card
+          title={`Your Tasks (${todos.length})`}
+          className={styles.todoCard}
+          loading={isLoading}
+        >
+          {todos.length === 0 ? (
+            <div className={styles.emptyState}>
+              <CheckCircleOutlined />
+              <p>No tasks yet. Add one to get started!</p>
+            </div>
+          ) : (
+            <Space orientation="vertical" style={{ width: "100%" }}>
+              {todos.map((todo) => (
+                <div
+                  key={todo._id}
+                  className={`${styles.todoItem} ${
+                    todo.completed ? styles.completed : ""
+                  }`}
+                >
+                  <div className={styles.todoContent}>
+                    <Checkbox
+                      checked={todo.completed}
+                      onChange={() => handleToggleTodo(todo)}
+                    />
+                    <span className={styles.todoText}>{todo.todo}</span>
+                    <Button
+                      danger
+                      type="text"
+                      icon={<DeleteOutlined />}
+                      onClick={() => handleDeleteTodo(todo._id)}
+                    />
+                  </div>
+                </div>
+              ))}
+            </Space>
+          )}
+        </Card>
+
+        <Card title="Settings" className={styles.settingsCard}>
+          <div className={styles.settingsContent}>
+            <label>Inactivity Timeout:</label>
+            <Select
+              value={inactivityTimeout}
+              onChange={setInactivityTimeout}
+              options={[
+                { value: 1, label: "1 minute (testing)" },
+                { value: 5, label: "5 minutes" },
+                { value: 10, label: "10 minutes" },
+                { value: 15, label: "15 minutes" },
+                { value: 30, label: "30 minutes" },
+              ]}
+            />
+          </div>
+        </Card>
+      </div>
+    </>
   );
 }
+
+export default withAuth(Home);

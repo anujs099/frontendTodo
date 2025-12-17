@@ -1,0 +1,151 @@
+    .loginContainer {
+        min-height: 100vh;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #eff6ff, #e0e7ff);
+    }
+
+    .loginCard {
+        width: 100%;
+        max-width: 420px;
+        background: white;
+        border-radius: 16px;
+        padding: 32px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    /* ================= Header ================= */
+
+    .header {
+        text-align: center;
+        margin-bottom: 32px;
+    }
+
+    .logo {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 16px;
+        background: #4f46e5;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .logoIcon {
+        width: 32px;
+        height: 32px;
+        color: white;
+    }
+
+    .title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #111827;
+    }
+
+    .subtitle {
+        margin-top: 8px;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    /* ================= Error ================= */
+
+    .errorBox {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        font-size: 14px;
+    }
+
+    .errorIcon {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* ================= Form ================= */
+
+    .form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 4px;
+        }
+
+        input {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s ease;
+
+            &:focus {
+                border-color: #6366f1;
+                box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
+            }
+        }
+    }
+
+    /* ================= Button ================= */
+
+    .submitBtn {
+        margin-top: 8px;
+        padding: 12px;
+        border-radius: 8px;
+        background: #4f46e5;
+        color: white;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+        transition: background 0.2s ease;
+
+        &:hover {
+            background: #4338ca;
+        }
+
+        &:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+    }
+
+    /* ================= Demo Box ================= */
+
+    .demoBox {
+        margin-top: 24px;
+        padding: 16px;
+        background: #eff6ff;
+        border-radius: 8px;
+        font-size: 12px;
+        color: #4b5563;
+
+        span {
+            font-family: monospace;
+            font-weight: 600;
+        }
+    }
+
+    .demoTitle {
+        font-weight: 600;
+        margin-bottom: 8px;
+    }

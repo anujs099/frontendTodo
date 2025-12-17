@@ -1,0 +1,167 @@
+
+.todoContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap:23px;
+}
+
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    color: white;
+}
+
+.headerTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    h1 {
+        font-size: 32px;
+        margin: 0;
+        color: white;
+    }
+}
+
+.subtitle {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.timeoutInfo {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+
+    span {
+        font-size: 14px;
+        margin-right: 8px;
+    }
+
+    strong {
+        font-size: 18px;
+        font-weight: 600;
+    }
+}
+
+.todoCard {
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    margin-bottom: 24px;
+}
+
+.todoCard :global(.ant-card-head) {
+    border-bottom: 2px solid #f0f0f0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.addTodoForm {
+    display: flex;
+    gap: 12px;
+}
+
+.addTodoForm :global(.ant-input) {
+    border-radius: 8px;
+    height: 48px;
+    font-size: 16px;
+}
+
+.addTodoForm :global(.ant-btn) {
+    height: 48px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.todoItem {
+    padding: 16px;
+    border: 2px solid #f0f0f0;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    margin-bottom: 12px;
+
+    &:hover {
+        border-color: #667eea;
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+    }
+}
+
+.completed {
+    background-color: #f6f9fc;
+    border-color: #52c41a;
+
+    .todoText {
+        text-decoration: line-through;
+        color: #8c8c8c;
+    }
+}
+
+.todoContent {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.todoText {
+    flex: 1;
+    font-size: 16px;
+    color: #2d3436;
+    transition: all 0.3s ease;
+}
+
+.todoContent :global(.ant-btn) {
+    border-radius: 8px;
+}
+
+.emptyState {
+    text-align: center;
+    padding: 60px 20px;
+    color: #8c8c8c;
+
+    p {
+        font-size: 16px;
+        margin: 0;
+    }
+}
+
+.emptyState :global(.anticon) {
+    font-size: 80px;
+    opacity: 0.3;
+    margin-bottom: 16px;
+}
+
+.settingsCard {
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.settingsContent {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    label {
+        font-size: 16px;
+        font-weight: 500;
+        color: #2d3436;
+    }
+}
+
+.settingsContent :global(.ant-select) {
+    min-width: 200px;
+}
+
+.settingsContent :global(.ant-select-selector) {
+    border-radius: 8px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
